@@ -1,70 +1,73 @@
 "use client";
-import React, { useState, useRef } from "react";
-import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 
-export default function OnwardHome() {
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+
+const LOOKS = [
+  { id: "weddings", num: "01", title: "Nashville Weddings", sub: "ELEVATED · EMOTIONAL · TIMELESS", img: "/images/hero.jpg", copy: "Romantic Tennessee estate weddings and intimate vows photographed with warm editorial honesty — never trendy presets that age out." },
+  { id: "branding", num: "02", title: "Founder & Branding", sub: "EDITORIAL STORYTELLING FOR BUSINESSES", img: "/images/editorial.jpg", copy: "Cohesive brand imagery for Nashville creatives, musicians, and boutique founders built to elevate websites and press kits." },
+  { id: "boudoir", num: "03", title: "Intimate Boudoir", sub: "PRIVATE · EMPOWERING · NATURAL LIGHT", img: "/images/editorial.jpg", copy: "Tasteful, sunlit boudoir sessions letting natural window light speak in a calm, respectful environment." },
+  { id: "family", num: "04", title: "Family & Milestones", sub: "HEIRLOOM TENNESSEE PORTRAITS", img: "/images/hero.jpg", copy: "Relaxed golden-hour sessions that capture real connection across Nashville and Middle Tennessee." },
+];
+
+export default function OnwardInteractiveLookbook() {
+  const [active, setActive] = useState(0);
   const [sent, setSent] = useState(false);
   const [form, setForm] = useState({ name: "", email: "", note: "" });
-
-  const heroRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress: hp } = useScroll({ target: heroRef, offset: ["start start", "end end"] });
-  const sh = useSpring(hp, { stiffness: 95, damping: 26 });
-  const fw = useTransform(sh, [0, 0.72], ["42vw", "100vw"]);
-  const fh = useTransform(sh, [0, 0.72], ["54vh", "100vh"]);
-  const sc = useTransform(sh, [0, 1], [1.22, 1]);
-  const fade = useTransform(sh, [0, 0.4], [1, 0]);
-  const capIn = useTransform(sh, [0.58, 0.85], [0, 1]);
-
-  const scRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress: sp } = useScroll({ target: scRef, offset: ["start end", "end start"] });
-  const ss = useSpring(sp, { stiffness: 85, damping: 24 });
-  const lx = useTransform(ss, [0.05, 0.52], [-260, 0]);
-  const lr = useTransform(ss, [0.05, 0.52], [-14, 0]);
-  const rx = useTransform(ss, [0.05, 0.52], [260, 0]);
-  const rr = useTransform(ss, [0.05, 0.52], [14, 0]);
+  const cur = LOOKS[active];
 
   return (
-    <div className="min-h-screen bg-[#F5EFE6] text-[#1D1815]">
-      <header className="fixed top-0 right-0 left-0 z-50 mix-blend-difference">
-        <div className="mx-auto flex max-w-[1440px] items-center justify-between px-6 py-6 text-[11px] uppercase tracking-[0.26em] text-white lg:px-12">
-          <a href="#">Onward Photography Co</a>
-          <a href="#inquire" className="underline underline-offset-4">Nashville, TN</a>
-        </div>
-      </header>
-      <section ref={heroRef} className="relative h-[240vh]">
-        <div className="sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden">
-          <motion.div style={{ opacity: fade }} className="pointer-events-none absolute top-24 z-20 text-center">
-            <p className="text-[10px] uppercase tracking-[0.3em] text-[#A8643B]">BY MEKENNAH RODRIGUEZ WARD · NASHVILLE, TN</p>
-            <h1 className="font-serif mt-2 text-4xl sm:text-6xl">Onward Photography Co</h1>
-          </motion.div>
-          <motion.div style={{ width: fw, height: fh }} className="relative z-10 min-w-[300px] overflow-hidden bg-[#1D1815] shadow-2xl">
-            <motion.img style={{ scale: sc }} src="/images/hero.jpg" alt="Candlelit Nashville wedding editorial" className="h-full w-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/15" />
-            <motion.div style={{ opacity: capIn }} className="absolute right-8 bottom-12 left-8 text-[#F5EFE6] lg:right-14 lg:left-14">
-              <p className="text-[10px] uppercase tracking-[0.3em] text-[#E6C59E]">ELEVATED · EMOTIONAL · TIMELESS, NEVER TRENDY</p>
-              <p className="font-serif mt-2 text-4xl sm:text-6xl">Letting light speak across Tennessee.</p>
-            </motion.div>
-          </motion.div>
-          <motion.p style={{ opacity: fade }} className="pointer-events-none absolute bottom-8 text-[10px] uppercase tracking-[0.3em] text-[#1D1815]/55">SCROLL TO EXPAND ↓</motion.p>
-        </div>
-      </section>
-      <section ref={scRef} className="overflow-hidden border-y border-[#1D1815]/12 bg-[#ECE4D8] py-28 lg:py-40">
-        <div className="mx-auto max-w-[1320px] px-6 lg:px-12">
-          <p className="text-[10px] uppercase tracking-[0.3em] text-[#A8643B]">WEDDINGS · BRANDING · BOUDOIR · FAMILY</p>
-          <h2 className="font-serif mt-3 mb-14 text-4xl sm:text-6xl">Selected Nashville Galleries</h2>
-          <div className="grid gap-10 md:grid-cols-2">
-            <motion.div style={{ x: lx, rotate: lr }} className="bg-white p-3 shadow-2xl">
-              <img src="/images/hero.jpg" alt="Nashville wedding story" className="aspect-[4/3] w-full object-cover" />
-              <p className="mt-3 text-[10px] uppercase tracking-[0.24em] text-[#1D1815]/60">01 / TIMELESS WEDDINGS &amp; RECEPTIONS</p>
-            </motion.div>
-            <motion.div style={{ x: rx, rotate: rr }} className="bg-white p-3 shadow-2xl">
-              <img src="/images/editorial.jpg" alt="Editorial boudoir and branding" className="aspect-[4/3] w-full object-cover" />
-              <p className="mt-3 text-[10px] uppercase tracking-[0.24em] text-[#1D1815]/60">02 / INTIMATE BOUDOIR &amp; BRANDING</p>
-            </motion.div>
+    <div className="min-h-screen bg-[#1D1815] text-[#F5EFE6] selection:bg-[#A8643B] selection:text-white">
+      {/* Full-Viewport Interactive Background-Crossfade Lookbook (Unique to Onward!) */}
+      <section className="relative flex min-h-screen flex-col justify-between overflow-hidden px-6 py-8 lg:px-12">
+        <AnimatePresence mode="wait">
+          <motion.img
+            key={cur.id}
+            src={cur.img}
+            alt={cur.title}
+            initial={{ opacity: 0, scale: 1.06 }}
+            animate={{ opacity: 0.45, scale: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.7 }}
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        </AnimatePresence>
+        <div className="absolute inset-0 bg-gradient-to-t from-[#1D1815] via-[#1D1815]/45 to-[#1D1815]/60" />
+
+        <header className="relative z-10 flex items-center justify-between text-[11px] uppercase tracking-[0.26em]">
+          <span>Onward Photography Co</span>
+          <span className="hidden text-[#E6C59E] sm:block">MEKENNAH RODRIGUEZ WARD · NASHVILLE, TN</span>
+          <a href="#inquire" className="border-b border-[#E6C59E] pb-0.5 text-[#E6C59E]">Inquire</a>
+        </header>
+
+        <div className="relative z-10 my-16 grid items-end gap-12 lg:grid-cols-12">
+          <div className="space-y-3 lg:col-span-7">
+            <p className="text-[10px] uppercase tracking-[0.3em] text-[#E6C59E]">HOVER OR TAP A DISCIPLINE</p>
+            {LOOKS.map((l, i) => (
+              <button
+                key={l.id}
+                type="button"
+                onMouseEnter={() => setActive(i)}
+                onClick={() => setActive(i)}
+                className="block text-left transition"
+              >
+                <span className="font-serif mr-4 text-sm italic text-[#E6C59E]">{l.num}</span>
+                <span className={`font-serif text-4xl sm:text-6xl ${active === i ? "text-white italic" : "text-white/35 hover:text-white/75"}`}>
+                  {l.title}
+                </span>
+              </button>
+            ))}
+          </div>
+
+          <div className="border-l border-white/20 pl-6 lg:col-span-5">
+            <p className="text-[10px] uppercase tracking-[0.28em] text-[#E6C59E]">{cur.sub}</p>
+            <p className="mt-4 text-sm leading-[1.85] text-white/80">{cur.copy}</p>
+            <p className="mt-5 text-[10px] uppercase tracking-[0.24em] text-white/50">5.0★ GOOGLE · @ONWARD.PHOTOGRAPHY</p>
           </div>
         </div>
       </section>
-      <section id="inquire" className="py-24 lg:py-32">
+
+      <section id="inquire" className="bg-[#F5EFE6] py-24 text-[#1D1815]">
         <div className="mx-auto max-w-3xl px-6">
           <p className="text-[10px] uppercase tracking-[0.28em] text-[#A8643B]">ONWARDPHOTOGRAPHYCO@GMAIL.COM · (713) 248-0453</p>
           <h2 className="font-serif mt-3 text-4xl sm:text-5xl">Inquire with Mekennah</h2>
